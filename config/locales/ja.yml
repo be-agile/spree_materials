@@ -1,0 +1,21 @@
+ja:
+  spree:
+    materials: '素材'
+    admin:
+      materials:
+        new: '素材新規作成'
+        btn:
+          add: '新しい素材'
+          upload: 'ファイルアップロード'
+          send: '送信'
+        table:
+          file_name: 'ファイル名'
+          preview: 'プレビュー'
+          url_copy: 'URLコピー'
+          uploaded_at: 'アップロード日時'
+        clipboard_success_content: 'コピー！'
+  activerecord:
+     models:
+       spree/material:
+         one: '素材'
+         other: '素材'

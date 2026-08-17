@@ -1,0 +1,5 @@
+require 'spree_core'
+require 'spree_extension'
+require 'spree_materials/engine'
+require 'spree_materials/version'
+require 'deface'

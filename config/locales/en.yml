@@ -1,0 +1,21 @@
+en:
+  spree:
+    materials: 'Materials Management'
+    admin:
+      materials:
+        new: 'New Material'
+        btn:
+          add: 'Add New Material'
+          upload: 'Upload File'
+          send: 'Send'
+        table:
+          file_name: 'File Name'
+          preview: 'Preview'
+          url_copy: 'Copy URL'
+          uploaded_at: 'Uploaded At'
+        clipboard_success_content: 'Copied!'
+  activerecord:
+     models:
+       spree/material:
+         one: 'Material'
+         other: 'Material'

@@ -1,0 +1,43 @@
+<div data-hook="admin_material_form_fields">
+  <% if @material.try(:errors).present? %>
+    <%= render 'spree/admin/shared/error_messages', target: @material %>
+  <% end %>
+
+  <div data-hook="file" class="form-group">
+    <%= f.label :attachment, Spree.t(:filename) %>
+    <%= f.file_field :attachment, required: true %>
+
+    <img id="attachment-preview" class="my-3" src="#" alt="Image Preview" style="display: none; max-width: min(100%, 300px)" />
+
+    <div id="attachment-icon-container" class="my-3" style="display: none;">
+      <h1><%= icon('file-text') %></h1>
+    </div>
+  </div>
+</div>
+
+<script>
+  document.addEventListener("turbo:load", function () {
+    const input = document.querySelector('input[type="file"]')
+    const preview = document.getElementById("attachment-preview")
+    const svgIcon = document.querySelector("#attachment-icon-container")
+
+    input.addEventListener("change", function (event) {
+      const file = event.target.files[0]
+      preview.src = "#"
+      preview.style.display = "none"
+      svgIcon.style.display = "none"
+      if (!file) return
+
+      if (file.type.startsWith("image/")) {
+        const reader = new FileReader()
+        reader.onload = function (e) {
+          preview.src = e.target.result
+          preview.style.display = "block"
+        }
+        reader.readAsDataURL(file)
+      } else {
+        svgIcon.style.display = "block"
+      }
+    })
+  })
+</script>

@@ -1,0 +1,86 @@
+<% content_for :page_title do %>
+   <%= plural_resource_name(Spree::Material) %>
+ <% end %>
+
+<% content_for :page_actions do %>
+   <%= button_link_to(
+     Spree.t("admin.materials.btn.add"),
+     new_admin_material_path,
+     class: 'btn btn-primary',
+     icon: 'add.svg',
+   )  %>
+ <% end if can? :create, Spree::Material %>
+
+<div class="card-lg">
+  <% if @collection.any? %>
+    <div class="table-responsive border rounded bg-white">
+      <table class="table" id="listing_materials">
+
+        <thead class="text-muted">
+          <tr data-hook="admin_materials_index_headers">
+            <th scope="col"><%= Spree.t('admin.materials.table.file_name') %></th>
+            <th scope="col"><%= Spree.t('admin.materials.table.preview') %></th>
+            <th scope="col"><%= Spree.t('admin.materials.table.url_copy') %></th>
+            <th scope="col"><%= Spree.t('admin.materials.table.uploaded_at') %></th>
+            <th scope="col"></th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <% @collection.each do |material| %>
+            <% url = material_full_url(material) %>
+
+            <tr data-hook="admin_materials_index_rows" class="<%= cycle('odd', 'even') %>">
+              <td>
+                <% filename = material.attachment.filename %>
+                <div class="text-truncate" style="max-width: 400px;" title="<%= filename %>"><%= filename %></div>
+              </td>
+              <td>
+                <% if material.image? %>
+                  <%= link_to(image_tag(url, class: 'img-thumbnail', style: 'max-width: 130px;'), url, target: :blank) %>
+                <% else %>
+                  <h1><%= link_to(icon('file-text'), url, target: :blank) %></h1>
+                <% end %>
+              </td>
+              <td>
+                <div 
+                  data-controller="clipboard" 
+                  data-clipboard-success-content-value="<%= Spree.t('admin.materials.clipboard_success_content') %>"
+                  data-clipboard-success-duration-value="1000"
+                >
+                  <input type="text" value="<%= url %>" data-clipboard-target="source" readonly />
+
+                  <%= button_tag(
+                      class: 'btn-copy-url btn btn-outline-dark', 
+                      data: { 
+                        action: 'clipboard#copy', 
+                        clipboard_target: 'button'
+                      }) do %>
+                    <%= icon 'copy' %>
+                  <% end %>
+                </div>
+              </td>
+              <td><%= format_material_created_at(material) %></td>
+              <td><%= link_to_delete material, no_text: true %></td>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
+    </div>
+
+    <%= render 'spree/admin/shared/index_table_options', collection: @collection if @collection.any? %>
+  <% else %>
+    <%= render 'spree/admin/shared/no_resource_found', new_object_url: nil %>
+  <% end %>
+  
+</div>
+
+<style>
+  table#listing_materials 
+  div[data-controller="clipboard"]
+  input[data-clipboard-target="source"] {
+    opacity: 0;
+    position: absolute;
+    z-index: -1;
+  }
+</style>
